@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .admin-panel-card {
+    @apply rounded-[2rem] border border-gray-200 bg-white shadow-sm;
+  }
+
+  .admin-panel-heading {
+    @apply rounded-[2rem] bg-gray-950 p-6 text-white shadow-sm;
+  }
+
+  .admin-input {
+    @apply mt-2 w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-100;
+  }
+
+  .admin-primary-button {
+    @apply rounded-2xl bg-green-600 px-5 py-3 font-bold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400;
+  }
+
+  .admin-dark-button {
+    @apply rounded-2xl bg-gray-950 px-5 py-3 font-bold text-white transition hover:bg-green-600;
+  }
+
+  .admin-danger-button {
+    @apply rounded-2xl bg-red-600 px-5 py-3 font-bold text-white transition hover:bg-red-700;
+  }
+}
+
+@layer base {
+  input,
+  textarea,
+  select {
+    @apply bg-white text-gray-950 placeholder:text-gray-400;
+  }
+
+  input[type="file"] {
+    @apply text-gray-700;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply text-gray-950;
+  }
+}
+
+input,
+textarea,
+select {
+  color: #111827 !important;
+  background-color: #ffffff !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af !important;
+  opacity: 1 !important;
+}
+
+input[type="file"] {
+  color: #374151 !important;
+}
+
+label,
+label span {
+  color: #111827;
+}
